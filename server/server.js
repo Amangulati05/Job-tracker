@@ -1,6 +1,8 @@
 const express = require("express");
 const dotenv = require("dotenv");
 const path = require("path");
+dotenv.config({ path: path.resolve(__dirname, ".env") });
+
 const cors = require("cors");
 const corsOptions = require("./config/corsOptions");
 const connectDB = require("./config/db");
@@ -9,7 +11,6 @@ const jobsRoutes = require("./routes/jobsRoutes");
 const { notFound, errorHandler } = require("./middlewares/errorMiddleware");
 
 const app = express();
-dotenv.config();
 
 app.use(cors(corsOptions));
 

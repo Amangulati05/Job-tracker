@@ -1,4 +1,4 @@
-const Job = require("../models/jobModel");
+const Job = require("../../models/jobModel");
 const asyncHandler = require("express-async-handler");
 
 const getJobs = asyncHandler(async (req, res) => {

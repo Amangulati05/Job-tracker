@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_URL = "https://nextep-api.cyclic.app/api/jobs/";
+const API_BASE = process.env.REACT_APP_API_URL || "";
+const API_URL = `${API_BASE}/api/jobs/`;
 
 const createJob = async (jobData, token) => {
   const config = {

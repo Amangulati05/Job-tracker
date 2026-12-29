@@ -1,9 +1,9 @@
 const express = require("express");
-const { getJobs } = require("../controllers/jobsController");
-const { createJob } = require("../controllers/jobsController");
-const { getJobById } = require("../controllers/jobsController");
-const { updateJob } = require("../controllers/jobsController");
-const { deleteJob } = require("../controllers/jobsController");
+const { getJobs } = require("../config/controllers/jobsController");
+const { createJob } = require("../config/controllers/jobsController");
+const { getJobById } = require("../config/controllers/jobsController");
+const { updateJob } = require("../config/controllers/jobsController");
+const { deleteJob } = require("../config/controllers/jobsController");
 const { protect } = require("../middlewares/authMiddleware");
 
 const router = express.Router();

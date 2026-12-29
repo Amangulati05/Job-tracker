@@ -1,6 +1,7 @@
 import axios from "axios";
 
-const API_URL = "https://nextep-api.cyclic.app/api/users/";
+const API_BASE = process.env.REACT_APP_API_URL || "";
+const API_URL = `${API_BASE}/api/users/`;
 
 const register = async (userData) => {
   const config = {
