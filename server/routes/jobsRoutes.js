@@ -1,15 +1,21 @@
 const express = require("express");
-const { getJobs } = require("../config/controllers/jobsController");
-const { createJob } = require("../config/controllers/jobsController");
-const { getJobById } = require("../config/controllers/jobsController");
-const { updateJob } = require("../config/controllers/jobsController");
-const { deleteJob } = require("../config/controllers/jobsController");
+const {
+  getJobs,
+  createJob,
+  getJobById,
+  updateJob,
+  updateJobStatus,
+  deleteJob,
+  seedSampleJobs,
+} = require("../config/controllers/jobsController");
 const { protect } = require("../middlewares/authMiddleware");
 
 const router = express.Router();
 
-router.route("/").get(protect, getJobs);
+router.route("/").get(protect, getJobs).post(protect, createJob);
 router.route("/create").post(protect, createJob);
+router.route("/seed").post(protect, seedSampleJobs);
+router.route("/:id/status").patch(protect, updateJobStatus);
 router
   .route("/:id")
   .get(protect, getJobById)

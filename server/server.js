@@ -16,22 +16,18 @@ app.use(cors(corsOptions));
 
 app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.send("API is running...");
-});
+const frontendDir = path.join(__dirname, "../frontend");
+app.use(express.static(frontendDir));
 
 app.use("/api/users", userRoutes);
 app.use("/api/jobs", jobsRoutes);
 
+app.get("/", (req, res) => {
+  res.sendFile(path.join(frontendDir, "index.html"));
+});
+
 app.use(notFound);
 app.use(errorHandler);
-
-if (process.env.NODE_ENV === "production") {
-  app.use(express.static("client/build"));
-  app.use("*", (req, res) => {
-    res.sendFile(path.join(__dirname, "client/build/index.html"));
-  });
-}
 
 const PORT = process.env.PORT || 5000;
 
